@@ -1038,10 +1038,6 @@ export default function App() {
     setActivePage('home');
   };
 
-  // ==========================================================================
-  // ORDER CREATION & LIFECYCLE HANDLERS
-  // ==========================================================================
-
   const createOrder = (orderPayload) => {
     if (!currentUser) {
       setPendingCheckoutDraft(orderPayload);
@@ -1452,10 +1448,6 @@ export default function App() {
     }));
   };
 
-  // ==========================================================================
-  // COMPUTED METRICS (REAL DATA ONLY)
-  // ==========================================================================
-
   const approvedVouches = useMemo(
     () => store.vouches.filter((v) => v.approved && !v.hidden),
     [store.vouches]
@@ -1519,13 +1511,11 @@ export default function App() {
         color: activeTheme.text,
       }}
     >
-      {/* Continuous Diagonal Meteor Shower Background */}
       <MeteorShowerBackground
         meteorPrimary={activeTheme.meteorPrimary}
         meteorSecondary={activeTheme.meteorSecondary}
       />
 
-      {/* Ambient Gothic Radial Glows */}
       <div
         aria-hidden="true"
         className="fixed -top-40 -left-40 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-25 z-0"
@@ -1537,7 +1527,6 @@ export default function App() {
         style={{ backgroundColor: activeTheme.secondary }}
       />
 
-      {/* Toast Notifications */}
       <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2rem)] pointer-events-none">
         {toasts.map((t) => (
           <div
@@ -1571,7 +1560,6 @@ export default function App() {
         ))}
       </div>
 
-      {/* Preview Theme Banner when Owner tests Live Preview */}
       {previewThemeOverride && (
         <div
           className="sticky top-0 z-50 px-4 py-2 text-xs font-bold flex flex-wrap items-center justify-center gap-3 border-b"
@@ -1593,7 +1581,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Top Navigation Header */}
       <header
         className="sticky top-0 z-40 border-b backdrop-blur-xl"
         style={{
@@ -1602,7 +1589,6 @@ export default function App() {
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-          {/* Brand Logo */}
           <button
             onClick={() => navigateTo('home')}
             className="flex items-center gap-3 text-left group focus:outline-none"
@@ -1637,7 +1623,6 @@ export default function App() {
             </div>
           </button>
 
-          {/* Desktop Primary Navigation */}
           <nav className="hidden xl:flex items-center gap-1">
             {[
               { id: 'home', label: 'Beranda' },
@@ -1669,7 +1654,6 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right Auth & Owner Controls */}
           <div className="flex items-center gap-2">
             <a
               href={store.siteSettings.discordUrl || DEFAULT_DISCORD_URL}
@@ -1740,7 +1724,6 @@ export default function App() {
               </button>
             )}
 
-            {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle Menu"
@@ -1751,7 +1734,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Navigation Menu */}
         {mobileMenuOpen && (
           <div
             className="xl:hidden border-t px-4 py-4 space-y-2 backdrop-blur-2xl"
@@ -1806,14 +1788,9 @@ export default function App() {
         )}
       </header>
 
-      {/* Main Content Area */}
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
-        {/* ================================================================ */}
-        {/* 1. BERANDA (HOME PAGE)                                           */}
-        {/* ================================================================ */}
         {activePage === 'home' && (
           <div className="space-y-14">
-            {/* Hero Banner */}
             <section
               className="relative rounded-3xl p-6 sm:p-10 lg:p-14 border overflow-hidden"
               style={{
@@ -1890,7 +1867,6 @@ export default function App() {
               </div>
             </section>
 
-            {/* Live Stock & Rate Status Cards */}
             <section className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1913,7 +1889,6 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* ROBUX VISEND CARD */}
                 <div
                   className="rounded-3xl p-6 sm:p-7 border flex flex-col justify-between space-y-6 transition hover:border-opacity-100"
                   style={{
@@ -1982,7 +1957,6 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* ROBUX PAYOUT CARD */}
                 <div
                   className="rounded-3xl p-6 sm:p-7 border flex flex-col justify-between space-y-6 transition"
                   style={{
@@ -2053,14 +2027,12 @@ export default function App() {
               </div>
             </section>
 
-            {/* JaPlus 4 Package Cards Preview on Home */}
             <JaPlusPackagesGrid
               packages={store.japlusPackages}
               theme={activeTheme}
               onSelectPackage={() => navigateTo('japlus')}
             />
 
-            {/* Payment Corner Summary on Home */}
             <PaymentCornerSection
               store={store}
               theme={activeTheme}
@@ -2068,7 +2040,6 @@ export default function App() {
               onOpenFull={() => navigateTo('payment-corner')}
             />
 
-            {/* Customer Vouch & Top Leaderboard Side-by-Side on Home */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <CustomerVouchSection
                 vouches={approvedVouches}
@@ -2087,9 +2058,6 @@ export default function App() {
           </div>
         )}
 
-        {/* ================================================================ */}
-        {/* 2. DAFTAR LAYANAN                                                */}
-        {/* ================================================================ */}
         {activePage === 'services' && (
           <div className="space-y-10">
             <SectionHeader
@@ -2098,7 +2066,6 @@ export default function App() {
               theme={activeTheme}
             />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Visend */}
               <div
                 className="rounded-3xl p-6 border flex flex-col justify-between space-y-5"
                 style={{
@@ -2145,7 +2112,6 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Payout */}
               <div
                 className="rounded-3xl p-6 border flex flex-col justify-between space-y-5"
                 style={{
@@ -2192,7 +2158,6 @@ export default function App() {
                 </button>
               </div>
 
-              {/* JaPlus */}
               <div
                 className="rounded-3xl p-6 border flex flex-col justify-between space-y-5"
                 style={{
@@ -2238,9 +2203,6 @@ export default function App() {
           </div>
         )}
 
-        {/* ================================================================ */}
-        {/* 3. ROBUX VISEND PAGE                                             */}
-        {/* ================================================================ */}
         {activePage === 'robux-visend' && (
           <RobuxOrderSection
             mode="visend"
@@ -2253,9 +2215,6 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 4. ROBUX PAYOUT PAGE                                             */}
-        {/* ================================================================ */}
         {activePage === 'robux-payout' && (
           <RobuxOrderSection
             mode="payout"
@@ -2268,9 +2227,6 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 5. JAPLUS / JASA PLUS AKUN PAGE                                  */}
-        {/* ================================================================ */}
         {activePage === 'japlus' && (
           <JaPlusOrderSection
             packages={store.japlusPackages}
@@ -2282,16 +2238,10 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 6. PAYMENT CORNER PAGE                                           */}
-        {/* ================================================================ */}
         {activePage === 'payment-corner' && (
           <PaymentCornerSection store={store} theme={activeTheme} />
         )}
 
-        {/* ================================================================ */}
-        {/* 7. INVOICE & MANUAL PAYMENT UPLOAD PAGE                          */}
-        {/* ================================================================ */}
         {activePage === 'invoice' && (
           <InvoiceDetailSection
             invoice={currentInvoice}
@@ -2302,9 +2252,6 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 8. LACAK PESANAN PAGE                                            */}
-        {/* ================================================================ */}
         {activePage === 'track-order' && (
           <OrderTrackingSection
             orders={store.orders}
@@ -2314,9 +2261,6 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 9. CUSTOMER VOUCH PAGE                                           */}
-        {/* ================================================================ */}
         {activePage === 'vouch' && (
           <CustomerVouchSection
             vouches={approvedVouches}
@@ -2330,16 +2274,10 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 10. TOP LEADERBOARD PAGE                                         */}
-        {/* ================================================================ */}
         {activePage === 'leaderboard' && (
           <LeaderboardSection orders={store.orders} theme={activeTheme} />
         )}
 
-        {/* ================================================================ */}
-        {/* 11. LIVE CHAT & WHATSAPP ALTERNATIVE PAGE                        */}
-        {/* ================================================================ */}
         {activePage === 'live-chat' && (
           <LiveChatSection
             messages={store.chatMessages}
@@ -2352,9 +2290,6 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 12. PROFIL PELANGGAN & RIWAYAT TRANSAKSI                         */}
-        {/* ================================================================ */}
         {activePage === 'profile' && (
           <CustomerProfileSection
             currentUser={currentUser}
@@ -2370,9 +2305,6 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 13. LOGIN GOOGLE OAUTH PAGE                                      */}
-        {/* ================================================================ */}
         {activePage === 'login' && (
           <LoginAuthSection
             theme={activeTheme}
@@ -2380,9 +2312,6 @@ export default function App() {
           />
         )}
 
-        {/* ================================================================ */}
-        {/* 14. DASHBOARD OWNER (FULL CONTROL PANEL)                         */}
-        {/* ================================================================ */}
         {activePage === 'owner-dashboard' && (
           <OwnerDashboardSection
             store={store}
@@ -2399,7 +2328,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating Quick Live Chat & WhatsApp Action Button */}
       <div className="fixed bottom-4 left-4 z-40 flex items-center gap-2">
         <button
           onClick={() => navigateTo('live-chat')}
@@ -2416,7 +2344,6 @@ export default function App() {
         </button>
       </div>
 
-      {/* Footer */}
       <footer
         className="relative z-10 border-t mt-20 py-10 px-4 sm:px-6 lg:px-8"
         style={{
@@ -2477,10 +2404,6 @@ export default function App() {
     </div>
   );
 }
-
-// ============================================================================
-// SHARED UI SUB-COMPONENTS
-// ============================================================================
 
 function SectionHeader({ title, subtitle, theme }) {
   return (
@@ -2627,10 +2550,6 @@ function JaPlusPackagesGrid({ packages, theme, onSelectPackage }) {
   );
 }
 
-// ============================================================================
-// ROBUX VISEND & PAYOUT ORDER SECTION
-// ============================================================================
-
 function RobuxOrderSection({
   mode,
   service,
@@ -2730,7 +2649,6 @@ function RobuxOrderSection({
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Info & Community Requirement (if Payout) */}
         <div className="space-y-6">
           <div
             className="rounded-3xl p-6 border space-y-4"
@@ -2812,7 +2730,6 @@ function RobuxOrderSection({
           )}
         </div>
 
-        {/* Right Checkout Form */}
         <form
           onSubmit={handleSubmit}
           className="lg:col-span-2 rounded-3xl p-6 sm:p-8 border space-y-6"
@@ -2939,7 +2856,6 @@ function RobuxOrderSection({
             </label>
           )}
 
-          {/* Live Total Price Calculation Box */}
           <div className="p-5 rounded-2xl bg-black/60 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-xs opacity-70">
@@ -2973,10 +2889,6 @@ function RobuxOrderSection({
     </div>
   );
 }
-
-// ============================================================================
-// JAPLUS ORDER SECTION (WITH USN, PW, AND BACKUP CODE)
-// ============================================================================
 
 function JaPlusOrderSection({
   packages,
@@ -3227,10 +3139,6 @@ function JaPlusOrderSection({
   );
 }
 
-// ============================================================================
-// PAYMENT CORNER SECTION
-// ============================================================================
-
 function PaymentCornerSection({ store, theme, compact = false, onOpenFull }) {
   const [copiedId, setCopiedId] = useState(null);
   const activeMethods = store.paymentMethods.filter((m) => m.active);
@@ -3340,10 +3248,6 @@ function PaymentCornerSection({ store, theme, compact = false, onOpenFull }) {
   );
 }
 
-// ============================================================================
-// INVOICE DETAIL & MANUAL PROOF UPLOAD + WHATSAPP REDIRECT AFTER VERIFIED
-// ============================================================================
-
 function InvoiceDetailSection({ invoice, store, theme, onSubmitProof, onBackHome }) {
   const activeMethods = store.paymentMethods.filter((m) => m.active);
   const [selectedMethodId, setSelectedMethodId] = useState(
@@ -3424,7 +3328,6 @@ Mohon bantu proses pesanan saya. Terima kasih.`;
         <OrderStatusPill status={invoice.status} />
       </div>
 
-      {/* Post-Verification WhatsApp Seller Redirect Banner */}
       {isVerifiedForSellerChat && (
         <div
           className="rounded-3xl p-6 sm:p-8 border space-y-4"
@@ -3465,7 +3368,6 @@ Mohon bantu proses pesanan saya. Terima kasih.`;
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Invoice Details */}
         <div
           className="rounded-3xl p-6 sm:p-7 border space-y-4 text-xs sm:text-sm"
           style={{ backgroundColor: theme.surface, borderColor: `${theme.primary}55` }}
@@ -3528,7 +3430,6 @@ Mohon bantu proses pesanan saya. Terima kasih.`;
           </div>
         </div>
 
-        {/* Payment Method & Proof Upload */}
         <form
           onSubmit={handleUploadSubmit}
           className="rounded-3xl p-6 sm:p-7 border space-y-5"
@@ -3609,10 +3510,6 @@ Mohon bantu proses pesanan saya. Terima kasih.`;
     </div>
   );
 }
-
-// ============================================================================
-// ORDER TRACKING SECTION (SECURE INVOICE + TOKEN VERIFICATION)
-// ============================================================================
 
 function OrderTrackingSection({ orders, currentUser, theme, onOpenInvoice }) {
   const [invoiceInput, setInvoiceInput] = useState('');
@@ -3724,10 +3621,6 @@ function OrderTrackingSection({ orders, currentUser, theme, onOpenInvoice }) {
     </div>
   );
 }
-
-// ============================================================================
-// CUSTOMER VOUCH SECTION (REAL VERIFIED REVIEWS ONLY)
-// ============================================================================
 
 function CustomerVouchSection({
   vouches,
@@ -3942,10 +3835,6 @@ function CustomerVouchSection({
   );
 }
 
-// ============================================================================
-// TOP 10 LEADERBOARD SECTION (REAL COMPLETED ROBUX TRANSACTIONS ONLY)
-// ============================================================================
-
 function LeaderboardSection({ orders, theme, compact = false, onOpenAll }) {
   const [period, setPeriod] = useState('all');
 
@@ -4069,10 +3958,6 @@ function LeaderboardSection({ orders, theme, compact = false, onOpenAll }) {
   );
 }
 
-// ============================================================================
-// LIVE CHAT & WHATSAPP FALLBACK SECTION
-// ============================================================================
-
 function LiveChatSection({ messages, currentUser, siteSettings, theme, onSendMessage }) {
   const [text, setText] = useState('');
 
@@ -4164,10 +4049,6 @@ function LiveChatSection({ messages, currentUser, siteSettings, theme, onSendMes
     </div>
   );
 }
-
-// ============================================================================
-// CUSTOMER PROFILE & TRANSACTION HISTORY
-// ============================================================================
 
 function CustomerProfileSection({
   currentUser,
@@ -4302,10 +4183,6 @@ function CustomerProfileSection({
     </div>
   );
 }
-
-// ============================================================================
-// GOOGLE OAUTH LOGIN SECTION (AUTOMATIC OWNER EMAIL DETECTION)
-// ============================================================================
 
 function LoginAuthSection({ theme, onLoginSuccess }) {
   const [showGoogleForm, setShowGoogleForm] = useState(false);
@@ -4449,10 +4326,6 @@ function LoginAuthSection({ theme, onLoginSuccess }) {
   );
 }
 
-// ============================================================================
-// OWNER DASHBOARD SECTION (FULL CONTROL PANEL)
-// ============================================================================
-
 function OwnerDashboardSection({
   store,
   setStore,
@@ -4475,7 +4348,6 @@ function OwnerDashboardSection({
     );
   }
 
-  // Local editable drafts for Manajemen Harga & Stok
   const [visendDraft, setVisendDraft] = useState({ ...store.services.visend });
   const [payoutDraft, setPayoutDraft] = useState({ ...store.services.payout });
   const [japlusDrafts, setJaplusDrafts] = useState([...store.japlusPackages]);
@@ -4622,7 +4494,6 @@ function OwnerDashboardSection({
         />
       </div>
 
-      {/* Owner Navigation Tabs */}
       <div className="flex flex-wrap gap-2">
         {[
           { id: 'overview', label: 'Ringkasan & Grafik' },
@@ -4650,7 +4521,6 @@ function OwnerDashboardSection({
         ))}
       </div>
 
-      {/* TAB 1: OVERVIEW & CHARTS */}
       {ownerTab === 'overview' && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -4703,11 +4573,9 @@ function OwnerDashboardSection({
         </div>
       )}
 
-      {/* TAB 2: MANAJEMEN HARGA & STOK */}
       {ownerTab === 'pricing-stock' && (
         <div className="space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Robux Visend Editor */}
             <div
               className="rounded-3xl p-6 border space-y-4 text-xs"
               style={{ backgroundColor: theme.surface, borderColor: `${theme.primary}55` }}
@@ -4797,7 +4665,6 @@ function OwnerDashboardSection({
               </button>
             </div>
 
-            {/* Robux Payout Editor */}
             <div
               className="rounded-3xl p-6 border space-y-4 text-xs"
               style={{ backgroundColor: theme.surface, borderColor: `${theme.primary}55` }}
@@ -4888,7 +4755,6 @@ function OwnerDashboardSection({
             </div>
           </div>
 
-          {/* Stock Change Logs */}
           <div
             className="rounded-3xl p-6 border space-y-3 text-xs"
             style={{ backgroundColor: theme.surface, borderColor: `${theme.primary}45` }}
@@ -4919,7 +4785,6 @@ function OwnerDashboardSection({
         </div>
       )}
 
-      {/* TAB 3: MANAJEMEN PAKET JAPLUS */}
       {ownerTab === 'japlus-mgmt' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {japlusDrafts.map((pkg, index) => {
@@ -5011,7 +4876,6 @@ function OwnerDashboardSection({
         </div>
       )}
 
-      {/* TAB 4: MANAJEMEN PESANAN */}
       {ownerTab === 'orders' && (
         <div className="space-y-4">
           {store.orders.length === 0 ? (
@@ -5155,7 +5019,6 @@ function OwnerDashboardSection({
         </div>
       )}
 
-      {/* TAB 5: PAYMENT CORNER SETTINGS */}
       {ownerTab === 'payments' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -5242,7 +5105,6 @@ function OwnerDashboardSection({
         </div>
       )}
 
-      {/* TAB 6: MODERASI VOUCH */}
       {ownerTab === 'vouches' && (
         <div className="space-y-4">
           {store.vouches.length === 0 ? (
@@ -5314,7 +5176,6 @@ function OwnerDashboardSection({
         </div>
       )}
 
-      {/* TAB 7: TEMA & CUSTOM COLOR */}
       {ownerTab === 'themes' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -5418,7 +5279,6 @@ function OwnerDashboardSection({
         </div>
       )}
 
-      {/* TAB 8: LIVE CHAT ADMIN */}
       {ownerTab === 'chat' && (
         <div
           className="rounded-3xl p-6 border space-y-4"
@@ -5466,7 +5326,6 @@ function OwnerDashboardSection({
         </div>
       )}
 
-      {/* TAB 9: PENGATURAN WEBSITE & SQL SCHEMA */}
       {ownerTab === 'settings' && (
         <div className="space-y-6">
           <form
